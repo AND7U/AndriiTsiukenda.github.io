@@ -12,6 +12,9 @@
 
     <p>This website retrieves interesting facts about cats.</p>
     <img id="catImage" src="cat.jpg" alt="Cat picture" width="300">
+    <p>
+    <button onclick="loadFacts()">Load Cat Facts</button>
+    </p>
     <table border="1">
     <thead>
         <tr>
@@ -23,7 +26,11 @@
     <tbody id="factsTable">
     </tbody>
 </table>
-
+<script>
+    function loadFacts() {
+        alert("The button works!");
+    }
+</script>
 </body>
 
 </html>
