@@ -34,6 +34,17 @@
         data.facts.sort((a, b) => a.factId - b.factId);
 
         console.log(data.facts);
+        const table = document.getElementById("factsTable");
+        table.innerHTML = "";
+        for (const fact of data.facts) {
+            const row = table.insertRow();
+
+            const idCell = row.insertCell();
+            const factCell = row.insertCell();
+
+            idCell.textContent = fact.factId;
+            factCell.textContent = fact.text;
+        }
     }
 </script>
 </body>
