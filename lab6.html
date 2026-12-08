@@ -27,8 +27,11 @@
     </tbody>
 </table>
 <script>
-    function loadFacts() {
-        alert("The button works!");
+    async function loadFacts() {
+        const response = await fetch("https://brianobruno.github.io/cats.json");
+        const data = await response.json();
+
+        console.log(data);
     }
 </script>
 </body>
