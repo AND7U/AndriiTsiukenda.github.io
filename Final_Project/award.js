@@ -2,6 +2,11 @@ const parameters = new URLSearchParams(window.location.search);
 const awardId = parameters.get("id");
 
 async function loadAwardDetails() {
+  const awardMessage = document.getElementById("awarMessage");
+  if (!awardMessage) {
+    console.log("No contract selected. Please select a contract in the main page.");
+    return;
+}
   const apiURL = "https://api.usaspending.gov/api/v2/awards/" + awardId + "/";
   const response = await fetch(apiURL);
   const data = await response.json();
