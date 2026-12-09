@@ -5,9 +5,11 @@ async function loadAwardDetails() {
   const awardMessage = document.getElementById("awardMessage");
   if (!awardId) {
     awardMessage.textContent = "No contract selected. Please select a contract in the main page.";
+    awardMessage.className = "alert alert-warning";
     return;
 }
   awardMessage.textContent = "Loading contracts. Please wait...";
+  awardMessage.className = "alert alert-info";
 
   try {
     const apiURL = "https://api.usaspending.gov/api/v2/awards/" + awardId + "/";
@@ -56,9 +58,11 @@ async function loadAwardDetails() {
     const placePerformance = document.getElementById("placePerformance");
     placePerformance.textContent = data.place_of_performance?.country_name ?? "N/A";
     awardMessage.textContent = "";
+    awardMessage.className = "";
   } catch (error) {
         console.log(error);
         awardMessage.textContent = "Unable to retrieve contracts. Please try again.";
+        awardMessage.className = "alert alert-danger";
     }
 
 }
