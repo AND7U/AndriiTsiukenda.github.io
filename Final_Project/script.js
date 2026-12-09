@@ -41,6 +41,10 @@ button.addEventListener("click", async function() {
             currency: "USD"
         });
         const detailsCell = row.insertCell();
-        detailsCell.textContent = "View Details";
+        const link = document.createElement("a");
+        link.textContent = "View Details";
+        link.href = "award.html?id=" + encodeURIComponent(award.generated_internal_id);
+
+        document.body.appendChild(link);
     }
 });
