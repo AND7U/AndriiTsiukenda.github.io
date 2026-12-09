@@ -3,4 +3,16 @@ const button = document.getElementById("searchButton");
 button.addEventListener("click", function() {
     const contractor = document.getElementById("userInput").value;
     console.log(contractor);
+    const requestBody = {
+        filters: {
+            recipient_search_text: [contractor],
+            award_type_codes: ["A", "B", "C", "D"]
+        },
+        fields: ["Award ID", "Recipient Name", "Awarding Agency", "Award Amount"],
+        limit: 25,
+        page: 1,
+        sort: "Award Amount",
+        order: "desc"
+    };
+    console.log(requestBody);
 });
