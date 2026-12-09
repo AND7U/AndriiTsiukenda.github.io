@@ -1,6 +1,6 @@
 #Instruction on hot to use the Government Spendings Explorer
 
-##Project Overview:
+##Project Overview:##
 **For the final project I thought is would be usefull to create a website where you can see where your tax dollars go. How they are spend and which agency have spent it.
 It is also a beginning of my work towards creating a full blown website for contract reasearch for the company I am currently working at. There is plenty of add-ons that can be added, one of them is extended library of contracts, since the earliest there are form 2007.**
 
