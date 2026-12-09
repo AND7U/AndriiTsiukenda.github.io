@@ -18,43 +18,43 @@ async function loadAwardDetails() {
     const data = await response.json();
     console.log(data);
     const details = document.getElementById("awardDetails");
-    details.textContent = data.piid;
+    details.textContent = data.piid ?? "N/A";
     const obligation = document.getElementById("totalObligation");
-    obligation.textContent = data.total_obligation.toLocaleString("en-US", {
+    obligation.textContent = data.total_obligation?.toLocaleString("en-US", {
               style: "currency",
               currency: "USD"
-          });
+          }) ?? "N/A";
     const potential = document.getElementById("potentialValue");
-    potential.textContent = data.base_and_all_options.toLocaleString("en-US", {
+    potential.textContent = data.base_and_all_options?.toLocaleString("en-US", {
               style: "currency",
               currency: "USD"
-          });
+          }) ?? "N/A";
     const recipientName = document.getElementById("recipientName");
-    recipientName.textContent = data.recipient.recipient_name;
+    recipientName.textContent = data.recipient?.recipient_name ?? "N/A";
   
     const recipientUEI = document.getElementById("recipientUEI");
-    recipientUEI.textContent = data.recipient.recipient_uei;
+    recipientUEI.textContent = data.recipient?.recipient_uei ?? "N/A";
   
     const contractType = document.getElementById("contractType");
-    contractType.textContent = data.type_description;
+    contractType.textContent = data.type_description ?? "N/A";
   
     const awardingOffice = document.getElementById("awardingOffice");
-    awardingOffice.textContent = data.awarding_agency.office_agency_name;
+    awardingOffice.textContent = data.awarding_agency?.office_agency_name ?? "N/A";
   
     const dateSigned = document.getElementById("dateSigned");
-    dateSigned.textContent = data.date_signed;
+    dateSigned.textContent = data.date_signed ?? "N/A";
   
     const description = document.getElementById("description");
-    description.textContent = data.description;
+    description.textContent = data.description ?? "N/A";
   
     const startDate = document.getElementById("startDate");
-    startDate.textContent = data.period_of_performance.start_date;
+    startDate.textContent = data.period_of_performance?.start_date ?? "N/A";
   
     const endDate = document.getElementById("endDate");
-    endDate.textContent = data.period_of_performance.end_date;
+    endDate.textContent = data.period_of_performance?.end_date ?? "N/A";
   
     const placePerformance = document.getElementById("placePerformance");
-    placePerformance.textContent = data.place_of_performance.country_name;
+    placePerformance.textContent = data.place_of_performance?.country_name ?? "N/A";
     awardMessage.textContent = "";
   } catch (error) {
         console.log(error);
