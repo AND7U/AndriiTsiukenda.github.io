@@ -8,5 +8,15 @@ async function loadAwardDetails() {
   console.log(data);
   const details = document.getElementById("awardDetails");
   details.textContent = data.piid;
+  const obligation = document.getElementById("totalObligation");
+  obligation.textContent = data.total_obligation.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD"
+        });
+  const potential = document.getElementById("potentialValue");
+  potential.textContent = data.base_and_all_options.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD"
+        });
 }
 loadAwardDetails();
