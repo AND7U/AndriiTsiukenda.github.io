@@ -4,7 +4,7 @@
 **For the final project I thought is would be usefull to create a website where you can see where your tax dollars go. How they are spend and which agency have spent it.
 It is also a beginning of my work towards creating a full blown website for contract reasearch for the company I am currently working at. There is plenty of add-ons that can be added, one of them is extended library of contracts, since the earliest there are form 2007.**
 
-###Website features:
+### Subsection Website features:
 - Contractor Search
 - Detailed Contract view
 - Error handling
@@ -13,18 +13,18 @@ It is also a beginning of my work towards creating a full blown website for cont
   **First endpoint (POST): /api/v2/search/spending_by_award/ used to request information on certain Contractors awards.
   Second endpoint (GET): /api/v2/awards/{id}/ used to retrieve data on selected contracts**
 
-###How to use
+### Subsection How to use
 **To use the website all you need to do is enter a company name that you would like to research government awards on.
 From that point you can view a list of all the contract a company has been awarded and view details on such contracts.**
 
-###What was used for the Project
+### Subsection What was used for the Project
 - HTML5
 - Bootstrap
 - JavaScript
 - GitHub Pages
 - API Integration with two endpoints(GET, POST)
 
-###Structure
+### Subsection Structure
 - index.html
   **The main webpage with search capabilities**
 - script.js
@@ -35,4 +35,4 @@ From that point you can view a list of all the contract a company has been award
   **The file that holds the details page**
 
 
-##The Website Link: https://and7u.github.io/AndriiTsiukenda.github.io/Final_Project/index.html
+## Section The Website Link: https://and7u.github.io/AndriiTsiukenda.github.io/Final_Project/index.html
