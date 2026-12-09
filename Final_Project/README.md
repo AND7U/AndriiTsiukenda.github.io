@@ -1,4 +1,4 @@
-#Instruction on hot to use the Government Spendings Explorer
+# Title Instruction on hot to use the Government Spendings Explorer
 
 ##Project Overview:##
 **For the final project I thought is would be usefull to create a website where you can see where your tax dollars go. How they are spend and which agency have spent it.
