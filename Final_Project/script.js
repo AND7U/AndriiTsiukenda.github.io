@@ -9,6 +9,8 @@ button.addEventListener("click", async function() {
     console.log(contractor);
     const searchResult = document.getElementById("searchMessage");
     searchResult.textContent = "Loading contracts. Please wait...";
+    searchResult.className = "alert alert-info";
+    
     const requestBody = {
         filters: {
             recipient_search_text: [contractor],
@@ -38,8 +40,10 @@ button.addEventListener("click", async function() {
         table.innerHTML = "";
         
         searchResult.textContent = "";
+        searchResult.className = "";
         if (data.results.length === 0) {
             searchResult.textContent = ("No contracts Found. Please enter a differenct contractor name");
+            searchResult.className = "alert alert-warning";
             return;
         }
         for (const award of data.results) {
@@ -67,6 +71,7 @@ button.addEventListener("click", async function() {
     } catch (error) {
         console.log(error);
         searchResult.textContent = "Unable to retrieve contracts. Please try again.";
+        searchResult.className = "alert alert-danger";
     }
     
 });
