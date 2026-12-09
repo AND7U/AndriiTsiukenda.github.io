@@ -6,5 +6,7 @@ async function loadAwardDetails() {
   const response = await fetch(apiURL);
   const data = await response.json();
   console.log(data);
+  const details = document.getElementById("awardDetails");
+  details.textContent = data.piid;
 }
 loadAwardDetails();
