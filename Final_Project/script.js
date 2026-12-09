@@ -30,6 +30,11 @@ button.addEventListener("click", async function() {
     console.log(data);
     const table = document.getElementById("resultsTable");
     table.innerHTML = "";
+    const searchResult = document.getElementById("searchMessage");
+    if (searchResult.data.results.length === 0) {
+        searchResult.textContent = ("No contracts Found. Please enter a differenct contractor name");
+        return;
+    }
     for (const award of data.results) {
         const row = table.insertRow();
 
