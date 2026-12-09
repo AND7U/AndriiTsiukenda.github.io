@@ -1,7 +1,11 @@
 const button = document.getElementById("searchButton");
 
 button.addEventListener("click", async function() {
-    const contractor = document.getElementById("userInput").value;
+    const contractor = document.getElementById("userInput").value.trim();
+    if (contractor === "") {
+        alert("Please enter contractor name.");
+        return;
+    }
     console.log(contractor);
     const requestBody = {
         filters: {
