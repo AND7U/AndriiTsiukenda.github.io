@@ -7,6 +7,8 @@ button.addEventListener("click", async function() {
         return;
     }
     console.log(contractor);
+    const searchResult = document.getElementById("searchMessage");
+    searchResult.textContent = "Loading contracts. Please wait...";
     const requestBody = {
         filters: {
             recipient_search_text: [contractor],
@@ -30,7 +32,7 @@ button.addEventListener("click", async function() {
     console.log(data);
     const table = document.getElementById("resultsTable");
     table.innerHTML = "";
-    const searchResult = document.getElementById("searchMessage");
+    
     searchResult.textContent = "";
     if (data.results.length === 0) {
         searchResult.textContent = ("No contracts Found. Please enter a differenct contractor name");
