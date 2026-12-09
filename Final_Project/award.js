@@ -18,5 +18,31 @@ async function loadAwardDetails() {
             style: "currency",
             currency: "USD"
         });
+  const recipientName = document.getElementById("recipientName");
+  recipientName.textContent = data.recipient.recipient_name;
+
+  const recipientUEI = document.getElementById("recipientUEI");
+  recipientUEI.textContent = data.recipient.recipient_uei;
+
+  const contractType = document.getElementById("contractType");
+  contractType.textContent = data.type_description;
+
+  const awardingOffice = document.getElementById("awardingOffice");
+  awardingOffice.textContent = data.awarding_agency.office_agency_name;
+
+  const dateSigned = document.getElementById("dateSigned");
+  dateSigned.textContent = data.date_signed;
+
+  const description = document.getElementById("description");
+  description.textContent = data.description;
+
+  const startDate = document.getElementById("startDate");
+  startDate.textContent = data.period_of_performance.start_date;
+
+  const endDate = document.getElementById("endDate");
+  endDate.textContent = data.period_of_performance.end_date;
+
+  const placePerformance = document.getElementById("placePerformance");
+  placePerformance.textContent = data.place_of_performance.country_name;
 }
 loadAwardDetails();
