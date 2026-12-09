@@ -24,4 +24,23 @@ button.addEventListener("click", async function() {
     });
     const data = await response.json();
     console.log(data);
+    const table = document.getElementById("resultsTable");
+    table.innerHTML = "";
+    for (const award of data.results) {
+        const row = table.insertRow();
+
+        const idCell = row.insertCell();
+        idCell.textContent = award["Award ID"];
+        const recipientCell = row.insertCell();
+        recipientCell.textContent = award["Recipient Name"];
+        const agencyCell = row.insertCell();
+        agencyCell.textContent = award["Awarding Agency"];
+        const amountCell = row.insertCell();
+        amountCell.textContent = award["Award Amount"].toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD"
+        });
+        const detailsCell = row.insertCell();
+        detailsCell.textContent = "View Details";
+    }
 });
