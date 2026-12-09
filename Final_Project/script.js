@@ -1,6 +1,6 @@
 const button = document.getElementById("searchButton");
 
-button.addEventListener("click", function() {
+button.addEventListener("click", async function() {
     const contractor = document.getElementById("userInput").value;
     console.log(contractor);
     const requestBody = {
@@ -15,4 +15,11 @@ button.addEventListener("click", function() {
         order: "desc"
     };
     console.log(requestBody);
+    const response = await fetch("https://api.usaspending.gov/api/v2/search/spending_by_award/", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(requestBody)
+    });
 });
