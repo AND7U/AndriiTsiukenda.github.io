@@ -66,7 +66,7 @@ button.addEventListener("click", async function() {
         
     } catch (error) {
         console.log(error);
-        searchResult.textContent = "Unable to retrieve contracts. Please try again.");
+        searchResult.textContent = "Unable to retrieve contracts. Please try again.";
     }
     
 });
