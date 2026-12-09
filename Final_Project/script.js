@@ -45,6 +45,6 @@ button.addEventListener("click", async function() {
         link.textContent = "View Details";
         link.href = "award.html?id=" + encodeURIComponent(award.generated_internal_id);
 
-        document.body.appendChild(link);
+        detailsCell.appendChild(link);
     }
 });
