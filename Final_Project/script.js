@@ -46,16 +46,16 @@ button.addEventListener("click", async function() {
             const row = table.insertRow();
     
             const idCell = row.insertCell();
-            idCell.textContent = award["Award ID"];
+            idCell.textContent = award["Award ID"]?? "N/A";
             const recipientCell = row.insertCell();
-            recipientCell.textContent = award["Recipient Name"];
+            recipientCell.textContent = award["Recipient Name"]?? "N/A";
             const agencyCell = row.insertCell();
-            agencyCell.textContent = award["Awarding Agency"];
+            agencyCell.textContent = award["Awarding Agency"]?? "N/A";
             const amountCell = row.insertCell();
-            amountCell.textContent = award["Award Amount"].toLocaleString("en-US", {
+            amountCell.textContent = award["Award Amount"]?.toLocaleString("en-US", {
                 style: "currency",
                 currency: "USD"
-            });
+            })?? "N/A";
             const detailsCell = row.insertCell();
             const link = document.createElement("a");
             link.textContent = "View Details";
