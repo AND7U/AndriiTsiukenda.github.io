@@ -43,7 +43,7 @@ button.addEventListener("click", async function() {
         const detailsCell = row.insertCell();
         const link = document.createElement("a");
         link.textContent = "View Details";
-        link.href = "award.html?id=" + encodeURIComponent(generated_internal_id);
+        link.href = "award.html?id=" + encodeURIComponent(award.generated_internal_id);
 
         detailsCell.appendChild(link);
     }
