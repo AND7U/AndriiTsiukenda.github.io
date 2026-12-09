@@ -21,42 +21,52 @@ button.addEventListener("click", async function() {
         order: "desc"
     };
     console.log(requestBody);
-    const response = await fetch("https://api.usaspending.gov/api/v2/search/spending_by_award/", {
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify(requestBody)
-    });
-    const data = await response.json();
-    console.log(data);
-    const table = document.getElementById("resultsTable");
-    table.innerHTML = "";
-    
-    searchResult.textContent = "";
-    if (data.results.length === 0) {
-        searchResult.textContent = ("No contracts Found. Please enter a differenct contractor name");
-        return;
-    }
-    for (const award of data.results) {
-        const row = table.insertRow();
-
-        const idCell = row.insertCell();
-        idCell.textContent = award["Award ID"];
-        const recipientCell = row.insertCell();
-        recipientCell.textContent = award["Recipient Name"];
-        const agencyCell = row.insertCell();
-        agencyCell.textContent = award["Awarding Agency"];
-        const amountCell = row.insertCell();
-        amountCell.textContent = award["Award Amount"].toLocaleString("en-US", {
-            style: "currency",
-            currency: "USD"
+    try {    
+            const response = await fetch("https://api.usaspending.gov/api/v2/search/spending_by_award/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(requestBody)
         });
-        const detailsCell = row.insertCell();
-        const link = document.createElement("a");
-        link.textContent = "View Details";
-        link.href = "award.html?id=" + encodeURIComponent(award.generated_internal_id);
-
-        detailsCell.appendChild(link);
+         if (!response.ok) {
+            throw new Error("Request failed");
+        }
+        const data = await response.json();
+        console.log(data);
+        const table = document.getElementById("resultsTable");
+        table.innerHTML = "";
+        
+        searchResult.textContent = "";
+        if (data.results.length === 0) {
+            searchResult.textContent = ("No contracts Found. Please enter a differenct contractor name");
+            return;
+        }
+        for (const award of data.results) {
+            const row = table.insertRow();
+    
+            const idCell = row.insertCell();
+            idCell.textContent = award["Award ID"];
+            const recipientCell = row.insertCell();
+            recipientCell.textContent = award["Recipient Name"];
+            const agencyCell = row.insertCell();
+            agencyCell.textContent = award["Awarding Agency"];
+            const amountCell = row.insertCell();
+            amountCell.textContent = award["Award Amount"].toLocaleString("en-US", {
+                style: "currency",
+                currency: "USD"
+            });
+            const detailsCell = row.insertCell();
+            const link = document.createElement("a");
+            link.textContent = "View Details";
+            link.href = "award.html?id=" + encodeURIComponent(award.generated_internal_id);
+    
+            detailsCell.appendChild(link);
+        }
+        
+    } catch (error) {
+        console.log(error);
+        searchResult.textContent = "Unable to retrieve contracts. Please try again.");
     }
+    
 });
